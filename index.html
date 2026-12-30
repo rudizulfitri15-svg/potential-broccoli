@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUSTAKA GAMBAR - Buku Dongeng, Sejarah, Agama & Comic</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0f0f1a;color:#fff;font-family:Arial,sans-serif}
+  header{text-align:center;padding:40px 20px;background:linear-gradient(180deg,#1a3a2a,#0f0f1a)}
+  header h1{font-size:36px}
+  header h1 span{color:#ffcc00}
+  header p{color:#ccc;margin-top:10px;line-height:1.5}
+  .search{max-width:900px;margin:20px auto;padding:0 20px;display:flex;gap:10px}
+  .search input{flex:1;padding:14px;border-radius:12px;border:1px solid #333;background:#1a1a2e;color:#fff}
+  .search button{padding:14px 20px;border:0;border-radius:12px;background:#ffcc00;color:#000;font-weight:bold;cursor:pointer}
+  .filter{max-width:900px;margin:0 auto;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .filter button{padding:10px 16px;border-radius:20px;border:1px solid #333;background:#1a1a2e;color:#fff;cursor:pointer}
+  .filter button.active{background:#ffcc00;color:#000;border-color:#ffcc00}
+  .grid{max-width:1000px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .card{background:#1a1a2e;border-radius:16px;overflow:hidden;border:1px solid #2a2a3d}
+  .card img{width:100%;height:320px;object-fit:cover}
+  .card-body{padding:16px}
+  .tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#2a2a3d;color:#ffcc00}
+  .card-body h3{margin:10px 0 6px;font-size:19px}
+  .card-body p{color:#aaa;font-size:14px;line-height:1.5}
+  .meta{margin-top:12px;font-size:13px;color:#888}
+  .card-body a{display:block;text-align:center;margin-top:14px;background:#ffcc00;color:#000;text-decoration:none;padding:12px;border-radius:10px;font-weight:bold}
+  .reader{max-width:800px;margin:20px auto;padding:0 20px;display:none}
+  .reader img{width:100%;border-radius:12px;margin-bottom:14px}
+  .reader button{padding:12px 18px;border:0;border-radius:10px;background:#fff;color:#000;font-weight:bold;cursor:pointer;margin-bottom:16px}
+  footer{text-align:center;color:#666;padding:30px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PUSTAKA <span>GAMBAR</span></h1>
+  <p>Perpustakaan Buku Bergambar<br>Dongeng Hewan • Sejarah • Agama • Comic</p>
+</header>
+
+<div class="search">
+  <input id="q" placeholder="Cari buku... contoh: Kancil, Nabi, Majapahit, Comic">
+  <button onclick="cari()">Cari</button>
+</div>
+
+<div class="filter">
+  <button class="active" onclick="filterBuku('all',this)">Semua</button>
+  <button onclick="filterBuku('hewan',this)">Dongeng Hewan</button>
+  <button onclick="filterBuku('sejarah',this)">Sejarah</button>
+  <button onclick="filterBuku('agama',this)">Agama</button>
+  <button onclick="filterBuku('comic',this)">Comic</button>
+</div>
+
+<div class="grid" id="grid">
+
+  <!-- DONGENG HEWAN 1 -->
+  <div class="card" data-cat="hewan" data-title="kancil dan buaya">
+    <img src="kancil-cover.jpg" alt="Kancil">
+    <div class="card-body">
+      <span class="tag">DONGENG HEWAN</span>
+      <h3>Kancil dan Buaya</h3>
+      <p>Kancil yang cerdik menipu buaya-buaya di sungai untuk bisa menyeberang. Pesan: kecerdikan mengalahkan kekuatan.</p>
+      <div class="meta">Dongeng Nusantara • 8 Halaman</div>
+      <a href="#" onclick="bukaBuku('kancil');return false;">Baca Sekarang →</a>
+    </div>
+  </div>
+
+  <!-- DONGENG HEWAN 2 -->
+  <div class="card" data-cat="hewan" data-title="kelinci dan kura kura">
+    <img src="kelinci-cover.jpg" alt="Kelinci">
+    <div class="card-body">
+      <span class="tag">DONGENG HEWAN</span>
+      <h3>Kelinci dan Kura-Kura</h3>
+      <p>Kelinci yang sombong menantang kura-kura balapan. Siapa yang menang? Pesan: jangan sombong, konsisten itu menang.</p>
+      <div class="meta">Fabel Dunia • 6 Halaman</div>
+      <a href="#" onclick="bukaBuku('kelinci');return false;">Baca Sekarang →</a>
+    </div>
+  </div>
+
+  <!-- SEJARAH 1 -->
+  <div class="card" data-cat="sejarah" data-title="kerajaan majapahit gajah mada">
+    <img src="majapahit-cover.jpg" alt="Majapahit">
+    <div class="card-body">
+      <span class="tag">SEJARAH</span>
+      <h3>Kerajaan Majapahit</h3>
+      <p>Dari Sumpah Palapa Gajah Mada sampai kejayaan Nusantara. Sejarah Indonesia dalam gambar yang gampang dipahami.</p>
+      <div class="meta">Sejarah Indonesia • 12 Halaman</div>
+      <a href="#" onclick="bukaBuku('majapahit');return false;">Baca Sekarang →</a>
+    </div>
+  </div>
+
+  <!-- SEJARAH 2 -->
+  <div class="card" data-cat="sejarah" data-title="proklamasi kemerdekaan indonesia">
+    <img src="proklamasi-cover.jpg" alt="Proklamasi">
+    <div class="card-body">
+      <span class="tag">SEJARAH</span>
+      <h3>Proklamasi 17 Agustus 1945</h3>
+      <p>Detik-detik menuju kemerdekaan Indonesia, dari Rengasdengklok sampai pembacaan teks proklamasi di Pegangsaan Timur.</p>
+      <div class="meta">Sejarah Indonesia • 10 Halaman</div>
+      <a href="#" onclick="bukaBuku('proklamasi');return false;">Baca Sekarang →</a>
+    </div>
+  </div>
+
+  <!-- AGAMA 1 -->
+  <div class="card" data-cat="agama" data-title="kisah nabi 25 nabi">
+    <img src="nabi-cover.jpg" alt="Kisah Nabi">
+    <div class="card-body">
+      <span class="tag">AGAMA</span>
+      <h3>Kisah 25 Nabi Bergambar</h3>
+      <p>Kisah Nabi Adam sampai Nabi Muhammad dalam gambar. Cocok untuk anak belajar sejarah Islam dengan cara menyenangkan.</p>
+      <div class="meta">Agama Islam • 25 Kisah</div>
+      <a href="#" onclick="bukaBuku('nabi');return false;">Baca Sekarang →</a>
+    </div>
+  </div>
+
+  <!-- AGAMA 2 -->
+  <div class="card" data-cat="agama" data-title="doa harian anak sholat">
+    <img src="doa-cover.jpg" alt="Doa Harian">
+    <div class="card-body">
+      <span class="tag">AGAMA</span>
+      <h3>Doa Harian & Tata Cara Sholat</h3>
+      <p>Doa sebelum makan, sebelum tidur, doa orang tua, dan panduan sholat bergambar langkah demi langkah.</p>
+      <div class="meta">Agama Islam • Panduan Anak</div>
+      <a href="#" onclick="bukaBuku('doa');return false;">Baca Sekarang →</a>
+    </div>
+  </div>
+
+  <!-- COMIC 1 -->
+  <div class="card" data-cat="comic" data-title="comic petualangan sekolah">
+    <img src="comic1-cover.jpg" alt="Comic Sekolah">
+    <div class="card-body">
+      <span class="tag">COMIC BERGAMBAR</span>
+      <h3>Comic: Petualangan di Sekolah</h3>
+      <p>Comic slice of life anak sekolah yang kocak dan seru, gaya anime, full color, scroll ke bawah.</p>
+      <div class="meta">Comic Anime • 10 Halaman</div>
+      <a href="#" onclick="bukaBuku('comic1');return false;">Baca Sekarang →</a>
+    </div>
+  </div>
+
+  <!-- COMIC 2 -->
+  <div class="card" data-cat="comic" data-title="comic pahlawan super">
+    <img src="comic2-cover.jpg" alt="Comic Pahlawan">
+    <div class="card-body">
+      <span class="tag">COMIC BERGAMBAR</span>
+      <h3>Comic: Pahlawan Cilik</h3>
+      <p>Anak biasa yang tiba-tiba dapat kekuatan super. Harus belajar tanggung jawab sambil tetap sekolah.</p>
+      <div class="meta">Comic Anime • 12 Halaman</div>
+      <a href="#" onclick="bukaBuku('comic2');return false;">Baca Sekarang →</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="reader" id="reader">
+  <button onclick="tutupBuku()">← Kembali ke Perpustakaan</button>
+  <h2 id="readerTitle"></h2>
+  <div id="readerContent"></div>
+</div>
+
+<footer>© 2026 PUSTAKA GAMBAR - Dongeng Hewan • Sejarah • Agama • Comic</footer>
+
+<script>
+function filterBuku(cat,btn){
+  document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = (cat==='all' || c.dataset.cat===cat) ? 'block' : 'none';
+  });
+}
+function cari(){
+  let q = document.getElementById('q').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = c.dataset.title.includes(q) ? 'block' : 'none';
+  });
+}
+function bukaBuku(judul){
+  document.getElementById('grid').style.display='none';
+  document.querySelector('.filter').style.display='none';
+  document.querySelector('.search').style.display='none';
+  let r = document.getElementById('reader');
+  r.style.display='block';
+  let title = document.getElementById('readerTitle');
+  let content = document.getElementById('readerContent');
+  let data = {
+    kancil: ['Kancil dan Buaya', '<p style="color:#aaa">Halaman 1: Kancil mau menyeberang sungai...</p><img src="kancil-1.jpg"><img src="kancil-2.jpg">'],
+    kelinci: ['Kelinci dan Kura-Kura', '<p style="color:#aaa">Halaman 1: Kelinci menertawakan kura-kura...</p><img src="kelinci-1.jpg">'],
+    majapahit: ['Kerajaan Majapahit', '<p style="color:#ccc;line-height:1.7">Gajah Mada mengucapkan Sumpah Palapa: tidak akan berhenti sebelum Nusantara bersatu...</p><img src="majapahit-1.jpg">'],
+    proklamasi: ['Proklamasi 17 Agustus 1945', '<p style="color:#ccc;line-height:1.7">Di rumah Laksamana Maeda, teks proklamasi disusun...</p><img src="proklamasi-1.jpg">'],
+    nabi: ['Kisah 25 Nabi Bergambar', '<p style="color:#ccc;line-height:1.7">Mulai dari Nabi Adam, Nabi Nuh, Nabi Ibrahim, sampai Nabi Muhammad...</p><img src="nabi-1.jpg">'],
+    doa: ['Doa Harian & Tata Cara Sholat', '<p style="color:#ccc;line-height:1.7">Doa sebelum makan: Allahumma barik lana...</p><img src="doa-1.jpg">'],
+    comic1: ['Comic: Petualangan di Sekolah', '<p style="color:#aaa">Halaman 1...</p><img src="comic1-1.jpg"><img src="comic1-2.jpg">'],
+    comic2: ['Comic: Pahlawan Cilik', '<p style="color:#aaa">Halaman 1...</p><img src="comic2-1.jpg">']
+  };
+  title.innerText = data[judul][0];
+  content.innerHTML = data[judul][1];
+  window.scrollTo(0,0);
+}
+function tutupBuku(){
+  document.getElementById('reader').style.display='none';
+  document.getElementById('grid').style.display='grid';
+  document.querySelector('.filter').style.display='flex';
+  document.querySelector('.search').style.display='flex';
+}
+</script>
+</body>
+</html>
